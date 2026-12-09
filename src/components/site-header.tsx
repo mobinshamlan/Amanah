@@ -40,7 +40,7 @@ export function Wordmark({
   const dark = tone === "pine";
   const large = size === "lg";
   return (
-    <span dir="ltr" className={`inline-flex items-center ${large ? "gap-4" : "gap-2.5 sm:gap-3"}`}>
+    <span dir="ltr" className={`inline-flex items-center ${large ? "gap-3 sm:gap-4" : "gap-2.5 sm:gap-3"}`}>
       <KeyholeMark
         tone={dark ? "paper" : "pine"}
         className={large ? "size-10 sm:size-14" : "size-8 sm:size-9"}
@@ -48,7 +48,7 @@ export function Wordmark({
       <span
         lang="en"
         className={`font-wordmark-latin font-semibold leading-none tracking-[0.16em] ${
-          large ? "text-3xl sm:text-5xl" : "text-xl sm:text-2xl"
+          large ? "text-2xl min-[400px]:text-3xl sm:text-5xl" : "text-xl sm:text-2xl"
         } ${dark ? "text-paper" : "text-foreground"}`}
       >
         AMANAH
@@ -61,7 +61,7 @@ export function Wordmark({
         lang="ar"
         dir="rtl"
         className={`font-wordmark-arabic leading-none ${
-          large ? "text-3xl sm:text-5xl" : "text-xl sm:text-2xl"
+          large ? "text-2xl min-[400px]:text-3xl sm:text-5xl" : "text-xl sm:text-2xl"
         } ${dark ? "text-brass-light" : "text-pine"}`}
       >
         أمانة
@@ -181,7 +181,7 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="bg-pine-deep text-paper">
+    <footer className="bg-pine-deep pb-[env(safe-area-inset-bottom)] text-paper">
       <div className={`${frameClassName} flex flex-col gap-8 pb-8 pt-12 sm:gap-10 sm:pb-10 sm:pt-20`}>
         <div className="flex flex-col gap-6 sm:gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <div className="flex max-w-2xl flex-col gap-4 sm:gap-6">

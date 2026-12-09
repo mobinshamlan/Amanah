@@ -272,7 +272,7 @@ export function GuidedDemo() {
         </div>
 
         {/* On phones the case tag is a strip that stays at the top while the conversation scrolls. */}
-        <div className="sticky top-0 z-10 bg-pine-deep py-2 lg:hidden">
+        <div className="sticky top-[env(safe-area-inset-top)] z-10 bg-pine-deep py-2 lg:hidden">
           <div className="flex items-center gap-3">
             <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-paper">
               <UmbrellaArt handle={handle} className="size-12" />
