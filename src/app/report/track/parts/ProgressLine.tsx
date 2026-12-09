@@ -58,7 +58,7 @@ export function ProgressLine({
 
   return (
     <div data-progress-line className={`flex w-full max-w-[34rem] flex-col gap-3 ${className}`}>
-      <ol aria-label={label} className="flex items-start gap-3 sm:gap-4">
+      <ol aria-label={label} className="flex items-start gap-2 min-[400px]:gap-3 sm:gap-4">
         {steps.map((step, index) => {
           const current = index === currentIndex;
           const word = step.stateWord ?? t.steps.state[step.state];
@@ -67,8 +67,9 @@ export function ProgressLine({
             <li
               key={step.key}
               aria-current={current ? "step" : undefined}
-              // The current stage takes the room left and may wrap its state; the others stay on one line.
-              className={`flex flex-col gap-2 ${current ? "min-w-[6.5rem] flex-1" : "flex-none whitespace-nowrap"}`}
+              // The current stage takes the room left and may wrap its state; the others stay on
+              // one line, except on the narrowest phones where they may wrap too.
+              className={`flex flex-col gap-2 ${current ? "min-w-[5.5rem] flex-1 min-[400px]:min-w-[6.5rem]" : "min-w-0 flex-initial min-[400px]:flex-none min-[400px]:whitespace-nowrap"}`}
             >
               <span
                 aria-hidden

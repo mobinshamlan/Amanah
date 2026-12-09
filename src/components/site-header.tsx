@@ -40,7 +40,7 @@ export function Wordmark({
   const dark = tone === "pine";
   const large = size === "lg";
   return (
-    <span dir="ltr" className={`inline-flex items-center ${large ? "gap-4" : "gap-2.5 sm:gap-3"}`}>
+    <span dir="ltr" className={`inline-flex items-center ${large ? "gap-3 sm:gap-4" : "gap-2.5 sm:gap-3"}`}>
       <KeyholeMark
         tone={dark ? "paper" : "pine"}
         className={large ? "size-10 sm:size-14" : "size-8 sm:size-9"}
@@ -48,7 +48,7 @@ export function Wordmark({
       <span
         lang="en"
         className={`font-wordmark-latin font-semibold leading-none tracking-[0.16em] ${
-          large ? "text-3xl sm:text-5xl" : "text-xl sm:text-2xl"
+          large ? "text-2xl min-[400px]:text-3xl sm:text-5xl" : "text-xl sm:text-2xl"
         } ${dark ? "text-paper" : "text-foreground"}`}
       >
         AMANAH
@@ -61,7 +61,7 @@ export function Wordmark({
         lang="ar"
         dir="rtl"
         className={`font-wordmark-arabic leading-none ${
-          large ? "text-3xl sm:text-5xl" : "text-xl sm:text-2xl"
+          large ? "text-2xl min-[400px]:text-3xl sm:text-5xl" : "text-xl sm:text-2xl"
         } ${dark ? "text-brass-light" : "text-pine"}`}
       >
         أمانة
