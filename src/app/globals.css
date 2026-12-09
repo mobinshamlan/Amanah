@@ -221,6 +221,29 @@
     letter-spacing: 0;
   }
 
+  /*
+    Opened from the phone home screen, the page runs under the status bar
+    (viewport-fit=cover). Pages keep clear of the notch, the home bar and the
+    rounded corners; a pine band sits behind the status bar so its light text
+    always reads. In a normal browser tab every inset is 0 and nothing changes.
+  */
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    overflow-x: clip;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: env(safe-area-inset-top);
+    background: var(--color-pine-deep);
+    pointer-events: none;
+  }
+
   body {
     background: var(--color-background);
     color: var(--color-foreground);
