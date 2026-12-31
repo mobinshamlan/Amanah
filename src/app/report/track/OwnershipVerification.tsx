@@ -27,7 +27,7 @@ import {
   primaryButtonClassName,
   textareaClassName,
 } from "@/components/ui";
-import { useMessages } from "@/i18n/LocaleProvider";
+import { useLocale, useMessages } from "@/i18n/LocaleProvider";
 import { track } from "@/i18n/messages/track";
 import type { OwnerVerificationView } from "@/utils/ownership/service";
 
@@ -117,6 +117,7 @@ export function OwnershipVerification({
   sandbox?: boolean;
 }) {
   const t = useMessages(track);
+  const { locale } = useLocale();
   const [view, setView] = useState<OwnerVerificationView | null>(null);
   const [loading, setLoading] = useState(true);
   const [answer, setAnswer] = useState("");
@@ -169,13 +170,13 @@ export function OwnershipVerification({
   useEffect(() => {
     if (!sandbox || questionNumber === null) return;
     let live = true;
-    getSandboxQuickAnswer(credential, questionNumber)
+    getSandboxQuickAnswer(credential, questionNumber, locale)
       .then((answer) => live && setQuick(answer ? { number: questionNumber, answer } : null))
       .catch(() => live && setQuick(null));
     return () => {
       live = false;
     };
-  }, [sandbox, credential, questionNumber]);
+  }, [sandbox, credential, questionNumber, locale]);
 
   // After an answer is saved, move focus to the next question or the outcome.
   useEffect(() => {

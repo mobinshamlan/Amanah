@@ -107,6 +107,18 @@ export const SAMPLE_REPORTS: readonly SampleReport[] = [
   },
 ];
 
+// The first three samples and their English twins, in the same order.
+const TWINS = [0, 1, 2].map((index) => ({
+  ar: SAMPLE_REPORTS[index].description,
+  en: SAMPLE_REPORTS[index + 8].description,
+}));
+
+/** A twinned sample's description in the given language; null for any other text. */
+export function sampleDescriptionIn(description: string, locale: "ar" | "en") {
+  const twin = TWINS.find((pair) => pair.ar === description || pair.en === description);
+  return twin ? twin[locale] : null;
+}
+
 /**
  * Adds any missing sample report and leaves existing ones untouched
  * (ON CONFLICT DO NOTHING), so it is safe to run any number of times.

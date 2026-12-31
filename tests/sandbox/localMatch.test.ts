@@ -8,6 +8,7 @@ import {
   LOCAL_FALLBACK_MODEL,
   normalizeForMatch,
 } from "@/utils/sandbox/localMatch";
+import { GeminiUsageLimitError } from "@/utils/limits/usageLimit";
 import { localOwnershipQuestions, withLocalQuestionFallback } from "@/utils/sandbox/localQuestions";
 import { SAMPLE_REPORTS } from "@/utils/sandbox/samples";
 
@@ -93,6 +94,7 @@ describe("isBusyGeminiError", () => {
     assert.equal(isBusyGeminiError(new GeminiApiError("busy", 503)), true);
     assert.equal(isBusyGeminiError(new GeminiApiError("timeout", undefined, true)), true);
     assert.equal(isBusyGeminiError(new GeminiApiError("quota", 429)), true);
+    assert.equal(isBusyGeminiError(new GeminiUsageLimitError()), true);
     assert.equal(isBusyGeminiError(new GeminiConfigError()), false);
     assert.equal(isBusyGeminiError(new Error("other")), false);
   });

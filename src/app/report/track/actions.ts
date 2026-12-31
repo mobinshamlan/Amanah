@@ -81,10 +81,11 @@ export async function tryStaffDecision(
 export async function getSandboxQuickAnswer(
   credential: string,
   questionNumber: number,
+  locale: "ar" | "en",
 ): Promise<string | null> {
   if (!isSandboxMode()) {
     return null;
   }
   const deps = createOwnershipDeps();
-  return deps ? sandboxQuickAnswerWith(deps, credential, questionNumber) : null;
+  return deps ? sandboxQuickAnswerWith(deps, credential, questionNumber, locale === "en" ? "en" : "ar") : null;
 }

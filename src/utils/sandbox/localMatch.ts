@@ -1,4 +1,5 @@
 import { GeminiApiError, GeminiInvalidResponseError } from "@/utils/gemini/compareReports";
+import { GeminiUsageLimitError } from "@/utils/limits/usageLimit";
 import type { ComparisonDetails, ReportPair } from "@/utils/matching/runMatchingBatch";
 
 // Test mode only: a plain word comparison used when Gemini is busy, so a
@@ -13,11 +14,17 @@ export const LOCAL_FALLBACK_REASON =
   "Compared without AI because the AI service was busy (test version).";
 
 /**
- * Gemini was overloaded, timed out, or hit its own per-minute quota (after the
- * retries). Amanah's usage limits and setup problems are other errors and still fail.
+ * Gemini was overloaded, timed out, hit its own per-minute quota (after the
+ * retries), or Amanah's own usage limits stopped the call before it was made.
+ * The local comparison costs nothing, so visitors still get a result on a busy
+ * day. Setup problems are other errors and still fail.
  */
 export function isBusyGeminiError(error: unknown) {
-  return error instanceof GeminiApiError || error instanceof GeminiInvalidResponseError;
+  return (
+    error instanceof GeminiApiError ||
+    error instanceof GeminiInvalidResponseError ||
+    error instanceof GeminiUsageLimitError
+  );
 }
 
 type Concept = { id: string; kind?: boolean; colour?: boolean; words: string[] };
@@ -293,4 +300,31 @@ export function compareBatchLocally(batch: ReportPair[]): ComparisonDetails[] {
 /** The found report's colour words as written, for a local ownership question. */
 export function colourWords(text: string) {
   return [...new Set(terms(text).filter((term) => term.colour).map((term) => term.word))];
+}
+
+const COLOUR_NAMES: Record<string, { ar: string; en: string }> = {
+  blue: { ar: "أزرق", en: "blue" },
+  yellow: { ar: "أصفر", en: "yellow" },
+  brown: { ar: "بني", en: "brown" },
+  black: { ar: "أسود", en: "black" },
+  white: { ar: "أبيض", en: "white" },
+  grey: { ar: "رمادي", en: "grey" },
+  green: { ar: "أخضر", en: "green" },
+  red: { ar: "أحمر", en: "red" },
+  pink: { ar: "وردي", en: "pink" },
+  gold: { ar: "ذهبي", en: "gold" },
+  silver: { ar: "فضي", en: "silver" },
+  orange: { ar: "برتقالي", en: "orange" },
+  purple: { ar: "بنفسجي", en: "purple" },
+};
+
+/** A list made only of colours, in the reader's language; null for any other text. */
+export function colourListIn(text: string, locale: "ar" | "en") {
+  const parts = text.split(/[،,]/).map((part) => part.trim()).filter(Boolean);
+  const names = parts.map((part) => {
+    const found = terms(part);
+    return found.length === 1 && found[0].colour ? COLOUR_NAMES[found[0].id]?.[locale] : undefined;
+  });
+  if (names.length === 0 || names.some((name) => !name)) return null;
+  return [...new Set(names)].join(locale === "ar" ? "، " : ", ");
 }

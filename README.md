@@ -53,7 +53,8 @@ Next.js server (Vercel)
                          ├─ 20 s timeout (24 s for a batch); a busy, quota, timed-out or unreadable
                          │  answer is retried at once, alternating with GEMINI_FALLBACK_MODEL
                          │  (up to 5 attempts, at most 2 in flight)
-                         ├─ test mode: after 6 s, a local word comparison answers instead
+                         ├─ test mode: after 6 s, or once the daily limit is used up,
+                         │  a local word comparison answers instead
                          └─ still failing: nothing is saved and the pairs are retried later
 ```
 
