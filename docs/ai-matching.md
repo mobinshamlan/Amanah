@@ -110,6 +110,8 @@ How it runs:
 
 The batch request (`compareReportWithCandidates`) uses the same decision rules, score guidance, and server checks as a single comparison. It also tells Gemini to judge each candidate on its own. Candidates are sent with temporary labels (`C1`, `C2`, …), never database IDs. The server accepts the answer only when every label appears exactly once and every result is valid. A missing, repeated, or unknown label, or any invalid result, rejects the whole batch. Nothing from it is recorded, so all its pairs are retried. The batch request times out after 24 seconds and has the same retry rules. `/admin` still sends one request per pair.
 
+Test mode is different: a busy Gemini or a reached usage limit falls back to the local word comparison, which makes no request, so the visitor still gets a result.
+
 Rate limits: when both models answer 429, or a usage limit is reached, the page shows that checking is paused, waits 60 seconds, and asks again, at most twice. After that it shows that checking did not finish and offers Try again. Refreshing the page asks again immediately.
 
 What the browser receives: only a phase (`checking`, `complete`, `failed`, `rate_limited`, `unavailable`) and, for lost reports, an outcome (`possible_match`, `uncertain`, `no_match`). No found-item details, scores, explanations, IDs, or counts. Found reporters receive no outcome at all. A report ID alone, an unknown or malformed credential, or a credential used on the page for the other report type gets `{ ok: false }`.

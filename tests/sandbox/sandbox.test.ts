@@ -346,18 +346,30 @@ describe("sandboxQuickAnswer (one-tap owner's answer)", () => {
 
   it("gives the detail behind the current question in test mode only", async () => {
     const { memory, deps, credential } = setup();
-    assert.equal(await sandboxQuickAnswerWith(deps, credential, 1, {}), null);
-    assert.equal(await sandboxQuickAnswerWith(deps, credential, 1, SANDBOX), "yellow handle");
+    assert.equal(await sandboxQuickAnswerWith(deps, credential, 1, "en", {}), null);
+    assert.equal(await sandboxQuickAnswerWith(deps, credential, 1, "en", SANDBOX), "yellow handle");
     // Never for another question than the one the owner is on.
-    assert.equal(await sandboxQuickAnswerWith(deps, credential, 2, SANDBOX), null);
+    assert.equal(await sandboxQuickAnswerWith(deps, credential, 2, "en", SANDBOX), null);
     memory.answers.push({ verificationId: "ver-1", questionNumber: 1, answer: "a" });
-    assert.equal(await sandboxQuickAnswerWith(deps, credential, 2, SANDBOX), "small tear");
+    assert.equal(await sandboxQuickAnswerWith(deps, credential, 2, "en", SANDBOX), "small tear");
+  });
+
+  it("reads in the page's language, whichever sample was matched", async () => {
+    const { memory, deps, credential } = setup();
+    const [arabic, english] = [SAMPLE_REPORTS[0].description, SAMPLE_REPORTS[8].description];
+    const record = memory.verifications[0];
+    record.expectedDetails = ["زرقا، اصفر", arabic];
+    assert.equal(await sandboxQuickAnswerWith(deps, credential, 1, "ar", SANDBOX), "أزرق، أصفر");
+    assert.equal(await sandboxQuickAnswerWith(deps, credential, 1, "en", SANDBOX), "blue, yellow");
+    memory.answers.push({ verificationId: "ver-1", questionNumber: 1, answer: "a" });
+    assert.equal(await sandboxQuickAnswerWith(deps, credential, 2, "ar", SANDBOX), arabic);
+    assert.equal(await sandboxQuickAnswerWith(deps, credential, 2, "en", SANDBOX), english);
   });
 
   it("refuses a bad or found reporter's credential", async () => {
     const { memory, deps } = setup();
-    assert.equal(await sandboxQuickAnswerWith(deps, "nope", 1, SANDBOX), null);
+    assert.equal(await sandboxQuickAnswerWith(deps, "nope", 1, "en", SANDBOX), null);
     const found = memory.addSubmission("found-1", "found");
-    assert.equal(await sandboxQuickAnswerWith(deps, found, 1, SANDBOX), null);
+    assert.equal(await sandboxQuickAnswerWith(deps, found, 1, "en", SANDBOX), null);
   });
 });
